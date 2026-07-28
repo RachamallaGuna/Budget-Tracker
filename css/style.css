@@ -1,0 +1,300 @@
+/* ============================================================
+   Ledger — personal expense tracker
+   Concept: a checkbook/ledger register. Dotted leader lines,
+   monospace amounts, a running balance — not a dashboard.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --paper: #f5f6f0;
+  --paper-raised: #fffffb;
+  --rule: #dbe0d3;
+  --ink-900: #1b2a22;
+  --ink-600: #566356;
+
+  --income: #2f7a4f;
+  --income-soft: #e7f2ea;
+  --expense: #a83f2b;
+  --expense-soft: #f7eae7;
+  --accent: #c9a227;
+
+  --font-display: 'Spectral', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+
+/* ---------- Header / balance summary ---------- */
+.app-header { text-align: center; margin-bottom: 8px; }
+.app-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-600);
+  margin-bottom: 10px;
+}
+.app-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin: 0 0 30px;
+}
+
+.balance-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 30px 26px;
+  text-align: center;
+  margin-bottom: 34px;
+  box-shadow: 0 2px 0 var(--rule);
+}
+.balance-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-600);
+  margin-bottom: 8px;
+}
+.balance-amount {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 2.6rem;
+  letter-spacing: -0.01em;
+}
+.balance-amount.negative { color: var(--expense); }
+.balance-sub {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--rule);
+}
+.balance-sub-item { text-align: center; }
+.balance-sub-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-600);
+  margin-bottom: 4px;
+}
+.balance-sub-value { font-family: var(--font-mono); font-weight: 600; font-size: 1.15rem; }
+.balance-sub-value.income { color: var(--income); }
+.balance-sub-value.expense { color: var(--expense); }
+
+/* ---------- Entry form ---------- */
+.entry-form {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 22px;
+  margin-bottom: 34px;
+}
+.form-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.form-row.second { grid-template-columns: 1fr 1fr 1fr; }
+.field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-600);
+  margin-bottom: 5px;
+}
+.field input, .field select {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  padding: 9px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink-900);
+}
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: var(--ink-600);
+}
+
+.type-toggle { display: flex; gap: 8px; }
+.type-btn {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 9px 0;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink-600);
+  cursor: pointer;
+  text-align: center;
+}
+.type-btn.active[data-type="income"] { background: var(--income-soft); border-color: var(--income); color: var(--income); }
+.type-btn.active[data-type="expense"] { background: var(--expense-soft); border-color: var(--expense); color: var(--expense); }
+
+.btn-add {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: var(--ink-900);
+  color: var(--paper);
+  border: none;
+  border-radius: 3px;
+  padding: 12px 0;
+  cursor: pointer;
+  margin-top: 4px;
+}
+.btn-add:hover { background: #2a3d31; }
+
+/* ---------- Ledger list (signature element) ---------- */
+.ledger-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+.ledger-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0;
+}
+.ledger-filter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-600);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+.ledger-filter.active { background: var(--paper-raised); border: 1px solid var(--rule); color: var(--ink-900); }
+
+.ledger {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ledger-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.ledger-row:last-child { border-bottom: none; }
+.ledger-date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-600);
+  width: 64px;
+  flex-shrink: 0;
+}
+.ledger-desc { flex-shrink: 0; font-size: 0.94rem; }
+.ledger-cat {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--ink-600);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 2px 7px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.ledger-leader {
+  flex-grow: 1;
+  border-bottom: 1px dotted var(--rule);
+  margin-bottom: 5px;
+  min-width: 20px;
+}
+.ledger-amount {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.ledger-amount.income { color: var(--income); }
+.ledger-amount.expense { color: var(--expense); }
+.ledger-delete {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-600);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  flex-shrink: 0;
+}
+.ledger-delete:hover { color: var(--expense); }
+
+.ledger-empty {
+  padding: 40px 20px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-600);
+}
+
+/* ---------- Category breakdown ---------- */
+.breakdown { margin-top: 40px; }
+.breakdown h2 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 16px; }
+.bar-row { margin-bottom: 14px; }
+.bar-row-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+.bar-track {
+  height: 8px;
+  background: var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--rule);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-600);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+  .form-row, .form-row.second { grid-template-columns: 1fr; }
+  .ledger-row { flex-wrap: wrap; }
+  .ledger-leader { display: none; }
+  .balance-sub { gap: 20px; }
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
